@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Check List_do_Líder - EdCarlos</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap");
 
@@ -266,18 +267,16 @@
     </div>
 
     <script>
-      const API_BASE_URL =
-        window.location.hostname === "appassets.androidplatform.net"
-          ? "https://painel-ed-carlos.vercel.app"
-          : window.location.origin;
+      const SUPABASE_URL = "https://dhhdzqyymfoxsupdrbzc.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_BCsQH9GoCB6Dz3y7DjxIZA_ykZAjRYi"; 
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+      );
 
       const dataHoje = new Date();
       const dataFormatada = dataHoje.toLocaleDateString("pt-BR");
-      const dataISO = [
-        dataHoje.getFullYear(),
-        String(dataHoje.getMonth() + 1).padStart(2, "0"),
-        String(dataHoje.getDate()).padStart(2, "0"),
-      ].join("-");
+      const dataISO = dataHoje.toISOString().split("T")[0];
       document.getElementById("data").innerText = `Data: ${dataFormatada}`;
 
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
@@ -318,27 +317,22 @@
           }
         });
 
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/checklists`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
+        const { error } = await supabaseClient.from("lista_do_lider").upsert(
+          [
+            {
               data: dataISO,
               lider: "EdCarlos",
-              assinatura,
-              conformes,
+              assinatura: assinatura,
+              conformes: conformes,
               nao_conformes: naoConformes,
-              observacoes,
-            }),
-          });
-          const result = await response.json();
+              observacoes: observacoes, // Enviando o texto da observação para a nova coluna
+            },
+          ],
+          { onConflict: "data" },
+        );
 
-          if (!response.ok) {
-            alert("Erro ao salvar no banco de dados: " + result.error);
-            return;
-          }
-        } catch (error) {
-          alert("Não foi possível conectar à API: " + error.message);
+        if (error) {
+          alert("Erro ao salvar no banco de dados: " + error.message);
           return;
         }
 
