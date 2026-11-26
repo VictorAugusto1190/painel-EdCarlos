@@ -8,7 +8,7 @@ O app Android continua carregando o checklist localmente, mas os registros são 
 2. Na Vercel, importe ou faça o deploy desta pasta como projeto. A raiz do projeto deve ser `painel-EdCarlos`.
 3. Configure `DATABASE_URL` nas variáveis de ambiente da Vercel com a connection string fornecida pelo Neon.
 4. Configure também:
-   - `APP_ORIGIN`: origem pública do site, por exemplo `https://painel-edcarlos.vercel.app` (sem barra no final).
+   - `APP_ORIGIN`: `https://painel-ed-carlos.vercel.app` (sem barra no final).
    - `CRON_SECRET`: uma senha longa e aleatória para proteger a rotina agendada.
 5. No SQL Editor do Neon, execute `neon/schema.sql`.
 6. Faça um deploy de produção. A Vercel servirá o `index.html` e as funções em `api/`.
@@ -17,7 +17,7 @@ O arquivo `vercel.json` agenda a limpeza diariamente às 03:00 UTC. Ela remove r
 
 ## Configurar o app Android
 
-Depois que a Vercel fornecer o domínio definitivo, substitua `https://SEU-PROJETO.vercel.app` em `index.html` e em `app/src/main/assets/index.html` pelo domínio real. O site hospedado usa automaticamente sua própria origem; essa URL configurada é para o app Android. Depois, abra o projeto no Android Studio e gere/instale novamente o app.
+O app Android está configurado para usar `https://painel-ed-carlos.vercel.app`. Se o domínio mudar, atualize essa URL em `index.html` e em `app/src/main/assets/index.html`. O site hospedado usa automaticamente sua própria origem. Depois, abra o projeto no Android Studio e gere/instale novamente o app.
 
 O Android precisa de internet para registrar os dados.
 
